@@ -1,6 +1,6 @@
 # Xtian Interiors and Architects Clone
 
-A Next.js recreation of the Xtian Interiors and Architects (xtianarchitects.com) commercial
+A Next.js recreation of the Xtian Interiors and Architects (interior.com) commercial
 interior design studio site, built from a screen recording. Stack: **Next.js
 16 (App Router, Turbopack) + TypeScript + Tailwind CSS v4 + GSAP
 (ScrollTrigger, Draggable, InertiaPlugin) + React Three Fiber**.

@@ -8,7 +8,7 @@ export default function ContactForm() {
     e.preventDefault();
     const d = new FormData(e.currentTarget);
     const body = `${d.get('message')}\n\n${d.get('name')}\n${d.get('email')}`;
-    window.location.href = `mailto:hello@xtianarchitects.com?subject=${encodeURIComponent('Project enquiry')}&body=${encodeURIComponent(body)}`;
+    window.location.href = `mailto:hello@interior.com?subject=${encodeURIComponent('Project enquiry')}&body=${encodeURIComponent(body)}`;
   }
 
   return (

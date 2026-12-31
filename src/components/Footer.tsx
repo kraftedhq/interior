@@ -33,7 +33,7 @@ export default function Footer() {
           </h2>
           <div className="flex flex-wrap gap-3">
             <a
-              href="mailto:hello@xtianarchitects.com"
+              href="mailto:hello@interior.com"
               className="bg-white px-6 py-3.5 text-sm font-medium text-[#1a1a19] hover:bg-[#f3f3f2]">
               Send an enquiry ↗
             </a>

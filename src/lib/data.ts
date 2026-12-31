@@ -475,16 +475,16 @@ export function getBlogPost(slug: string): BlogPost | undefined {
     excerpt: base.excerpt,
     heroImage: base.image,
     heading: base.title,
-    paragraphs: [base.excerpt, 'The full insight article will be published shortly on xtianarchitects.com.'],
+    paragraphs: [base.excerpt, 'The full insight article will be published shortly on interior.com.'],
     author: defaultAuthor,
   };
 }
 
 export const footerData = {
   brandName: 'Xtian Architects',
-  website: 'xtianarchitects.com',
+  website: 'interior.com',
   officeLocation: 'Kampala, Uganda',
-  contactEmail: 'hello@xtianarchitects.com',
+  contactEmail: 'hello@interior.com',
   copyrightYear: 2026,
   tagline: 'Architecture shaped by place, climate, and everyday life.',
 };
@@ -499,7 +499,7 @@ export const offices = [
     city: 'Kampala',
     lines: ['Xtian Architects Studio', 'Nakasero Hill Road', 'Kampala', 'Uganda'],
     phone: '+256 414 000 000',
-    email: 'hello@xtianarchitects.com',
+    email: 'hello@interior.com',
   },
 ];
 

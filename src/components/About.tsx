@@ -90,7 +90,7 @@ export default function About() {
 
           <div className="about-fade mt-10 flex items-center gap-3">
             <a
-              href="https://xtianarchitects.com"
+              href="https://interior.com"
               target="_blank"
               rel="noopener noreferrer"
               className="rounded-none bg-[#1a1a19] px-6 py-3 text-sm font-medium text-white transition hover:bg-[#3a3a37]">
