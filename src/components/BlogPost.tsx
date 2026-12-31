@@ -23,7 +23,7 @@ export default function BlogPost({ post }: { post: BlogPostType }) {
         },
       });
 
-      gsap.utils.toArray<HTMLElement>('.bp-fade-scroll').forEach((el) => {
+      gsap.utils.toArray<HTMLElement>('.bp-fade-scroll', root.current).forEach((el) => {
         gsap.from(el, {
           opacity: 0,
           y: 24,
@@ -45,80 +45,69 @@ export default function BlogPost({ post }: { post: BlogPostType }) {
   return (
     <div ref={root}>
       {/* Header */}
-      <section className="bg-[#ffffff] px-6 pt-32 pb-16 md:px-10 md:pt-40">
-        <div className="bp-fade max-w-5xl">
-          <p className="text-xs text-[#6b6b66]">({post.date})</p>
-          <h1 className="font-serif-display mt-4 text-4xl leading-[1.1] text-[#1a1a19] sm:text-5xl md:text-6xl">
-            {post.title}
-          </h1>
-        </div>
-
-        <div className="bp-fade mt-16 max-w-2xl md:mt-32">
-          <p className="text-xs leading-relaxed text-[#55554f]">{post.excerpt}</p>
-        </div>
-      </section>
-
-      {/* Hero image */}
-      <section className="bp-fade relative aspect-[16/9] w-full md:aspect-[21/9]">
-        <Image src={post.heroImage} alt={post.title} fill priority className="object-cover" sizes="100vw" />
-      </section>
-
-      {/* Article body */}
-      <section className="bg-[#ffffff] px-6 py-24 md:px-10">
-        <div className="grid w-full grid-cols-1 gap-12 md:grid-cols-[220px_1fr]">
-          {/* Left column: author card, bottom-anchored */}
-          <div className="order-2 flex md:order-1 md:h-full md:flex-col md:justify-end">
-            <div className="bp-fade-scroll flex items-start gap-3 md:block md:max-w-[200px]">
-              <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-none grayscale">
-                <Image src={post.author.photo} alt={post.author.name} fill className="object-cover" sizes="40px" />
-              </div>
-              <div className="md:mt-3">
-                <p className="text-sm font-medium text-[#1a1a19]">{post.author.name}</p>
-                <p className="text-xs text-[#6b6b66]">{post.author.role}</p>
-                <p className="mt-2 text-xs leading-relaxed text-[#6b6b66]">{post.author.bio}</p>
-              </div>
-            </div>
+      <header className="bp-fade px-6 pt-28 pb-10 md:px-10 md:pt-36">
+        <Link href="/insights" className="text-sm underline-offset-4 hover:underline">
+          ← All insights
+        </Link>
+        <div className="mt-8 grid gap-6 lg:grid-cols-[3fr_2fr] lg:items-end lg:gap-16">
+          <h1 className="font-serif-display text-4xl leading-[1.1] md:text-6xl">{post.title}</h1>
+          <div>
+            <p className="text-lg leading-relaxed text-[#4a4a46] md:text-xl">{post.excerpt}</p>
+            <p className="mt-4 border-t border-[#e4e4e1] pt-4 text-sm text-[#6b6b66]">
+              {post.date} · {post.author.name}
+            </p>
           </div>
+        </div>
+      </header>
 
-          {/* Right column: heading + article text */}
-          <div className="order-1 max-w-2xl md:order-2">
-            <h2 className="font-serif-display text-2xl leading-[1.25] text-[#1a1a19] sm:text-3xl">{post.heading}</h2>
+      <div className="px-6 md:px-10">
+        <div className="bp-fade relative aspect-[4/3] w-full md:aspect-auto md:h-[70svh]">
+          <Image src={post.heroImage} alt={post.title} fill priority className="object-cover" sizes="100vw" />
+        </div>
+      </div>
 
-            <div className="mt-8 space-y-5">
-              {post.paragraphs.map((p, i) => (
-                <p key={i} className="text-sm leading-relaxed text-[#4a4a46]">
-                  {p}
-                </p>
-              ))}
-            </div>
-
-            {post.closingStatement && (
-              <p className="font-serif-display mt-10 text-xl leading-[1.4] text-[#1a1a19] sm:text-2xl">
-                {post.closingStatement}
+      {/* Article: author aside, centred reading column */}
+      <article className="grid gap-12 px-6 py-20 md:px-10 lg:grid-cols-[1fr_minmax(0,42rem)_1fr]">
+        <div>
+          <h2 className="sr-only">{post.heading}</h2>
+          <div className="space-y-6">
+            {post.paragraphs.map((p, i) => (
+              <p
+                key={i}
+                className={i === 0 ? 'text-xl leading-relaxed md:text-2xl' : 'text-lg leading-[1.75] text-[#4a4a46]'}>
+                {p}
               </p>
-            )}
+            ))}
           </div>
+          {post.closingStatement && (
+            <p className="mt-12 border-l-2 border-[#1a1a19] pl-6 text-2xl leading-snug">{post.closingStatement}</p>
+          )}
         </div>
-      </section>
+        <aside className="self-start border-t border-[#e4e4e1] pt-6 lg:sticky lg:top-24 lg:order-first lg:max-w-60">
+          <div className="relative h-12 w-12 grayscale">
+            <Image src={post.author.photo} alt="" fill className="object-cover" sizes="48px" />
+          </div>
+          <p className="mt-3 font-medium">{post.author.name}</p>
+          <p className="text-sm text-[#6b6b66]">{post.author.role}</p>
+          <p className="mt-3 text-sm leading-relaxed text-[#55554f]">{post.author.bio}</p>
+        </aside>
+      </article>
 
       {/* Next post */}
       {next && (
-        <section className="relative flex h-[70svh] min-h-[480px] w-full items-center justify-center overflow-hidden">
-          <Image src={next.image} alt={next.title} fill className="object-cover" sizes="100vw" />
-          <div className="absolute inset-0 bg-black/45" />
-
-          <div className="bp-fade-scroll relative z-10 flex flex-col items-center px-6 text-center">
-            <p className="text-xs text-white/60">(Next)</p>
-            <h3 className="font-serif-display mt-4 max-w-2xl text-3xl leading-[1.15] text-white sm:text-4xl md:text-5xl">
-              {next.title}
-            </h3>
-            <Link
-              href={`/insights/${next.slug}`}
-              className="mt-8 inline-flex items-center gap-3 rounded-none bg-[#1a1a19] px-6 py-3 text-sm font-medium text-white transition hover:bg-[#3a3a37]">
-              Read more
-              <span className="flex h-6 w-6 items-center justify-center rounded-none bg-white/20">↗</span>
-            </Link>
-          </div>
+        <section className="px-6 pb-20 md:px-10">
+          <Link href={`/insights/${next.slug}`} className="group grid md:grid-cols-2 md:gap-5">
+            <div className="relative aspect-[16/10]">
+              <Image src={next.image} alt="" fill className="object-cover" sizes="(min-width: 768px) 50vw, 100vw" />
+            </div>
+            <div className="flex flex-col justify-center bg-[#f3f3f2] p-8 md:p-12">
+              <p className="text-sm text-[#6b6b66]">Next article</p>
+              <h3 className="font-serif-display mt-3 text-3xl leading-tight md:text-4xl">{next.title}</h3>
+              <span className="mt-8 self-start border border-[#1a1a19] px-5 py-3 text-sm uppercase group-hover:bg-[#1a1a19] group-hover:text-white">
+                Read article ↗
+              </span>
+            </div>
+          </Link>
         </section>
       )}
     </div>
