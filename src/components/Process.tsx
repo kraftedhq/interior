@@ -1,9 +1,6 @@
 'use client';
 
 import { processSteps } from '@/lib/data';
-import { gsap } from '@/lib/gsap';
-
-import { useEffect, useRef } from 'react';
 
 // One icon per step, in the same order as processSteps.
 const icons = [
@@ -18,108 +15,62 @@ const icons = [
   'M20 12a8 8 0 1 1-2.5-5.8M20 3v5h-5', // review loop
 ];
 
+const iconAccents = [
+  'text-[#5c6f68]', // muted sage
+  'text-[#8c6b53]', // warm clay
+  'text-[#56687a]', // slate blue
+  'text-[#7a6855]', // sand umber
+  'text-[#4f6d65]', // pine
+  'text-[#6d5f75]', // dusty plum
+  'text-[#966a42]', // ochre
+  'text-[#4d6b73]', // petrol
+  'text-[#6b6d52]', // olive
+];
+
 export default function Process() {
-  const section = useRef<HTMLElement>(null);
-  const viewport = useRef<HTMLDivElement>(null);
-  const track = useRef<HTMLOListElement>(null);
-  const bar = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      const mm = gsap.matchMedia();
-
-      // Reduced motion keeps the plain sideways-scrolling row.
-      mm.add('(prefers-reduced-motion: no-preference)', () => {
-        const el = track.current;
-        const vp = viewport.current;
-        if (!el || !vp || !el.lastElementChild) return;
-
-        const distance = () => {
-          const last = el.lastElementChild as HTMLElement;
-          const styles = getComputedStyle(el);
-          const padRight = parseFloat(styles.paddingRight) || 0;
-          const end = last.offsetLeft + last.offsetWidth + padRight;
-          return Math.max(0, end - vp.clientWidth);
-        };
-
-        gsap.set(vp, { overflow: 'hidden' });
-
-        const timeline = gsap.timeline({
-          defaults: { ease: 'none' },
-          scrollTrigger: {
-            trigger: section.current,
-            start: 'top top',
-            end: () => `+=${distance()}`,
-            pin: true,
-            scrub: 0.6,
-            invalidateOnRefresh: true,
-            refreshPriority: 1,
-          },
-        });
-
-        timeline.to(el, { x: () => -distance() }, 0).fromTo(bar.current, { scaleX: 0 }, { scaleX: 1 }, 0);
-      });
-
-      return () => mm.revert();
-    }, section);
-
-    return () => ctx.revert();
-  }, []);
-
   const totalSteps = String(processSteps.length).padStart(2, '0');
 
   return (
-    <div id="process">
-      <section ref={section} className="flex min-h-svh flex-col justify-center bg-[#f4f4f2] py-16 text-[#181817]">
-        <div className="mx-auto flex w-full max-w-[1600px] flex-col">
-          <header className="flex flex-col gap-3 px-6 md:flex-row md:items-end md:justify-between md:px-12">
-            <div>
-              <p className="text-xs tracking-[0.18em] text-[#6e6e68] uppercase">Process · 01–{totalSteps}</p>
-              <h2 className="font-serif-display mt-2 text-4xl tracking-tight md:text-6xl">Our design process</h2>
-            </div>
-            <p className="max-w-md text-sm leading-relaxed text-[#5c5c56] md:text-base">
-              A collaborative process that turns a clear reading of place into architecture built to last.
-            </p>
-          </header>
-
-          <div ref={viewport} className="mt-10 overflow-x-auto">
-            <ol ref={track} className="flex items-stretch gap-px bg-[#e2e2dd] px-6 md:px-12">
-              {processSteps.map((step, i) => (
-                <li
-                  key={step.number}
-                  className="flex min-h-[300px] shrink-0 basis-[84%] flex-col justify-between bg-[#f4f4f2] p-7 transition-colors duration-300 hover:bg-white sm:basis-[calc(50%-0.5px)] lg:basis-[calc(25%-0.75px)]">
-                  <div className="flex items-center justify-between border-b border-[#e2e2dd] pb-5">
-                    <svg
-                      aria-hidden="true"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.25"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      className="h-5 w-5 text-[#181817]">
-                      <path d={icons[i % icons.length]} />
-                    </svg>
-                    <span className="text-xs tracking-[0.14em] text-[#767670] tabular-nums">{step.number}</span>
-                  </div>
-
-                  <div className="pt-8">
-                    <h3 className="text-base font-medium tracking-[-0.01em] text-[#181817] md:text-lg">{step.title}</h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-[#5c5c56]">{step.description}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
+    <section id="process" className="bg-[#f4f4f2] px-6 py-24 text-[#181817] md:px-12">
+      <div className="mx-auto w-full">
+        <header className="flex flex-col gap-3 border-b border-[#e2e2dd] pb-8 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p className="text-xs tracking-[0.18em] text-[#6e6e68] uppercase">Process · 01–{totalSteps}</p>
+            <h2 className="font-serif-display mt-2 text-4xl tracking-tight md:text-6xl">Our design process</h2>
           </div>
+          <p className="max-w-md text-sm leading-relaxed text-[#5c5c56] md:text-base">
+            A collaborative process that turns a clear reading of place into architecture built to last.
+          </p>
+        </header>
 
-          <div className="mt-8 flex items-center gap-4 px-6 md:px-12">
-            <div aria-hidden="true" className="h-px flex-1 bg-[#dcdcd6]">
-              <div ref={bar} className="h-full origin-left scale-x-0 bg-[#181817]" />
-            </div>
-            <span className="text-[11px] tracking-[0.16em] text-[#767670] uppercase tabular-nums">Scroll</span>
-          </div>
-        </div>
-      </section>
-    </div>
+        <ol className="mt-10 grid grid-cols-1 gap-px bg-[#e2e2dd] sm:grid-cols-2 lg:grid-cols-3">
+          {processSteps.map((step, i) => (
+            <li
+              key={step.number}
+              className="flex flex-col justify-between bg-[#f4f4f2] p-7 transition-colors duration-300 hover:bg-white">
+              <div className="flex items-center justify-between border-b border-[#e2e2dd] pb-5">
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.35"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className={`h-5 w-5 ${iconAccents[i % iconAccents.length]}`}>
+                  <path d={icons[i % icons.length]} />
+                </svg>
+                <span className="text-xs tracking-[0.14em] text-[#767670] tabular-nums">{step.number}</span>
+              </div>
+
+              <div className="pt-8">
+                <h3 className="text-base font-medium tracking-[-0.01em] text-[#181817] md:text-lg">{step.title}</h3>
+                <p className="mt-2.5 text-sm leading-relaxed text-[#5c5c56]">{step.description}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
   );
 }
